@@ -24,7 +24,7 @@ import { useI18n } from "@/lib/i18n";
 import { submitMeasurementBooking } from "@/lib/public-submissions.functions";
 import { sendBookingReceivedEmail } from "@/lib/measurement-booking-emails.functions";
 import { notifyOwnerNewMeasurementBooking } from "@/lib/owner-notifications.functions";
-import { isOrderingAllowed, PUBLIC_PRICES_HIDDEN } from "@/lib/store-hold";
+import { isOrderingAllowed, isPriceHidden, PUBLIC_PRICES_HIDDEN } from "@/lib/store-hold";
 import bundleShareImage from "@/assets/search/tent-swing-share.jpg.asset.json";
 
 type Variant = {
@@ -183,7 +183,7 @@ export const Route = createFileRoute("/shop/$slug")({
             sku: p.slug,
             brand: { "@type": "Brand", name: "Suzy Wood" },
             manufacturer: { "@type": "Organization", name: "Suzy Wood", url: "https://suzywoodofficial.com/" },
-            ...(PUBLIC_PRICES_HIDDEN ? {} : {
+            ...(isPriceHidden(p.slug) ? {} : {
               offers: {
                 "@type": "Offer",
                 url,
@@ -254,6 +254,7 @@ function ProductPage() {
   const gallery = resolveGallery(product.gallery);
   const isSafetyGate = category?.slug === "safety-gates";
   const orderingAvailable = isOrderingAllowed(product.slug);
+  const pricesHidden = isPriceHidden(product.slug);
   const isToddlerBed = category?.slug === "kids-beds";
   const BED_RAILS_PRICE = 2000;
   const [size, setSize] = useState(sizes[0]?.value ?? "");
@@ -440,7 +441,7 @@ function ProductPage() {
                 <span className={`px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.22em] ${stockBadge.className}`}>
                   {stockBadge.label}
                 </span>
-                {!PUBLIC_PRICES_HIDDEN && productSalePrice !== null && (
+                {!pricesHidden && productSalePrice !== null && (
                   <span className="px-3 py-1 rounded-full bg-destructive text-destructive-foreground text-[11px] uppercase tracking-[0.22em]">
                     {t("shop.saleSave33", "Sale — Save 33%")}
                   </span>
@@ -449,7 +450,7 @@ function ProductPage() {
               <h1 className="font-serif text-4xl md:text-5xl mt-5">{product.name}</h1>
               {product.tagline && <p className="mt-3 text-muted-foreground">{product.tagline}</p>}
               <div className="mt-6 flex items-center gap-3">
-                {PUBLIC_PRICES_HIDDEN ? (
+                {pricesHidden ? (
                   <p className="font-serif text-xl text-primary">{t("shop.priceHidden", "Price hidden while we update our catalog")}</p>
                 ) : (
                   <>
@@ -493,7 +494,7 @@ function ProductPage() {
                           disabled={out}
                           className={`px-4 py-2 rounded-full border text-sm transition-colors ${isSel ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"} ${out ? "opacity-50 line-through cursor-not-allowed" : ""}`}
                         >
-                          {v.name}{!PUBLIC_PRICES_HIDDEN && <> — {Number(vDisplay) === 0 ? t("shop.priceUponMeasurement", "Price upon measurement") : `EGP ${Number(vDisplay).toLocaleString()}`}{vSale !== null ? ` ${t("shop.wasPrice", "(was EGP {price})").replace("{price}", Number(v.price).toLocaleString())}` : ""}</>}{out ? ` ${t("shop.outOfStockSuffix", "(Out of stock)")}` : ""}
+                          {v.name}{!pricesHidden && <> — {Number(vDisplay) === 0 ? t("shop.priceUponMeasurement", "Price upon measurement") : `EGP ${Number(vDisplay).toLocaleString()}`}{vSale !== null ? ` ${t("shop.wasPrice", "(was EGP {price})").replace("{price}", Number(v.price).toLocaleString())}` : ""}</>}{out ? ` ${t("shop.outOfStockSuffix", "(Out of stock)")}` : ""}
                         </button>
                       );
                     })}
@@ -503,7 +504,7 @@ function ProductPage() {
                         onClick={() => setCustomMode(true)}
                         className={`px-4 py-2 rounded-full border text-sm transition-colors ${customMode ? "border-primary bg-primary text-primary-foreground" : "border-dashed border-border hover:border-primary"}`}
                       >
-                        {PUBLIC_PRICES_HIDDEN
+                        {pricesHidden
                           ? t("shop.customSizeOptionNoPrice", "✏️ Custom Size")
                           : t("shop.customSizeOption", "✏️ Custom Size — +{price} EGP").replace("{price}", customSurcharge.toLocaleString())}
                       </button>
@@ -526,7 +527,7 @@ function ProductPage() {
                       )}
                       {customWidth && customLength && (
                         <p className="text-xs">
-                          {PUBLIC_PRICES_HIDDEN
+                          {pricesHidden
                             ? `${t("shop.customSizeSummaryNoPrice", "Custom size: {size}").replace("{size}", `${customWidth} x ${customLength} cm`)}`
                             : t("shop.customSizeSummary", "Custom size: {size} — Additional charge: {price} EGP")
                               .replace("{size}", `${customWidth} x ${customLength} cm`)
@@ -616,7 +617,7 @@ function ProductPage() {
                 <div className="space-y-2">
                   <Label htmlFor="engrave">
                     {t("shop.engravingLabel", "Add child's name for custom engraving (optional)")}
-                    {!PUBLIC_PRICES_HIDDEN && engravingSurcharge > 0 && (
+                    {!pricesHidden && engravingSurcharge > 0 && (
                       <span className="ml-2 text-xs text-muted-foreground">
                         +{engravingSurcharge.toLocaleString()} EGP
                       </span>
@@ -642,7 +643,7 @@ function ProductPage() {
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-sm">{t("shop.ottomanTitle", "Include matching Ottoman Leg Rest")}</span>
-                        <span className={`text-sm text-primary font-medium ${PUBLIC_PRICES_HIDDEN ? "hidden" : ""}`}>
+                        <span className={`text-sm text-primary font-medium ${pricesHidden ? "hidden" : ""}`}>
                           {ottomanPrice > 0 ? `+${ottomanPrice.toLocaleString()} EGP` : t("shop.priceOnRequest", "Price on request")}
                         </span>
                       </div>
@@ -667,7 +668,7 @@ function ProductPage() {
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-sm">{t("shop.portableTitle", "Add a Portable Changing Table")}</span>
-                        <span className={`text-sm text-primary font-medium ${PUBLIC_PRICES_HIDDEN ? "hidden" : ""}`}>
+                        <span className={`text-sm text-primary font-medium ${pricesHidden ? "hidden" : ""}`}>
                           {portablePrice > 0 ? `+${portablePrice.toLocaleString()} EGP` : t("shop.priceOnRequest", "Price on request")}
                         </span>
                       </div>
@@ -692,7 +693,7 @@ function ProductPage() {
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-sm">{t("shop.bedRailsTitle", "Add Bed Rails")}</span>
-                        <span className={`text-sm text-primary font-medium ${PUBLIC_PRICES_HIDDEN ? "hidden" : ""}`}>+{BED_RAILS_PRICE.toLocaleString()} EGP</span>
+                        <span className={`text-sm text-primary font-medium ${pricesHidden ? "hidden" : ""}`}>+{BED_RAILS_PRICE.toLocaleString()} EGP</span>
                       </div>
                       <p className="text-xs text-muted-foreground italic mt-1">{t("shop.bedRailsNote", "Protective side rails to keep little ones safe at night.")}</p>
                     </div>
@@ -712,7 +713,7 @@ function ProductPage() {
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-sm">{mattressTier === "small" ? t("shop.mattressTitleSmall", "Add Mattress (Small)") : t("shop.mattressTitleBig", "Add Mattress (Big)")}</span>
-                        <span className={`text-sm text-primary font-medium ${PUBLIC_PRICES_HIDDEN ? "hidden" : ""}`}>+{mattressPrice.toLocaleString()} EGP</span>
+                        <span className={`text-sm text-primary font-medium ${pricesHidden ? "hidden" : ""}`}>+{mattressPrice.toLocaleString()} EGP</span>
                       </div>
                       {category?.mattress_addon_note && (
                         <p className="text-xs text-muted-foreground italic mt-1">{category.mattress_addon_note}</p>
@@ -735,7 +736,7 @@ function ProductPage() {
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-sm">{t("shop.fairyLightsTitle", "Add Fairy Lights")}</span>
-                        <span className={`text-sm text-primary font-medium ${PUBLIC_PRICES_HIDDEN ? "hidden" : ""}`}>
+                        <span className={`text-sm text-primary font-medium ${pricesHidden ? "hidden" : ""}`}>
                           {lightsPrice > 0 ? `+${lightsPrice.toLocaleString()} EGP` : t("shop.priceOnRequest", "Price on request")}
                         </span>
                       </div>
@@ -765,7 +766,7 @@ function ProductPage() {
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-sm">{t("shop.pompomsTitle", "Add Pompoms")}</span>
-                        <span className={`text-sm text-primary font-medium ${PUBLIC_PRICES_HIDDEN ? "hidden" : ""}`}>
+                        <span className={`text-sm text-primary font-medium ${pricesHidden ? "hidden" : ""}`}>
                           {pompomPrice > 0 ? `+${pompomPrice.toLocaleString()} EGP` : t("shop.priceOnRequest", "Price on request")}
                         </span>
                       </div>

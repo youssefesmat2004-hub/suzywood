@@ -18,3 +18,10 @@ export function isOrderingAllowed(slug: string | null | undefined): boolean {
 export function areAllItemsOrderable(items: ReadonlyArray<{ slug?: string | null }>): boolean {
   return items.length > 0 && items.every((item) => isOrderingAllowed(item.slug));
 }
+
+// Products whose prices stay visible during the hold (orderable items + safety gate measurement).
+const priceVisibleSlugs: ReadonlySet<string> = new Set([...ALLOWED_ORDER_PRODUCT_SLUGS, "safetygate"]);
+
+export function isPriceHidden(slug: string | null | undefined): boolean {
+  return PUBLIC_PRICES_HIDDEN && !(!!slug && priceVisibleSlugs.has(slug));
+}

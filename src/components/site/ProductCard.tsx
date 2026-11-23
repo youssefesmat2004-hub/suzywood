@@ -7,7 +7,7 @@ import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import type { ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
-import { isOrderingAllowed, PUBLIC_PRICES_HIDDEN } from "@/lib/store-hold";
+import { isOrderingAllowed, isPriceHidden } from "@/lib/store-hold";
 
 export function ProductCard({ product, badge, footer }: { product: Product; badge?: React.ReactNode; footer?: ReactNode }) {
   const { t, lang } = useI18n();
@@ -19,6 +19,7 @@ export function ProductCard({ product, badge, footer }: { product: Product; badg
   const soldOut = (product.stock_quantity ?? 1) <= 0;
   const isSafetyGate = product.category_slug === "safety-gates" || product.slug === "safetygate";
   const orderingAvailable = isOrderingAllowed(product.slug);
+  const pricesHidden = isPriceHidden(product.slug);
   const HIDE_FINISHES_LABEL = new Set([
     "cribs",
     "kids-beds",
@@ -30,7 +31,7 @@ export function ProductCard({ product, badge, footer }: { product: Product; badg
   const salePrice = getActiveSalePrice(product);
   const displayPrice = salePrice ?? product.starting_price;
   const isOnSale = salePrice !== null;
-  const showSaleBadge = !PUBLIC_PRICES_HIDDEN && isOnSale;
+  const showSaleBadge = !pricesHidden && isOnSale;
 
   const quickAdd = (e: React.MouseEvent) => {
     if (!orderingAvailable) {
@@ -128,7 +129,7 @@ export function ProductCard({ product, badge, footer }: { product: Product; badg
           )
         )}
         <div className="mt-4 flex items-end justify-between gap-3">
-          {PUBLIC_PRICES_HIDDEN ? (
+          {pricesHidden ? (
             <div>
               <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
                 {isSafetyGate ? t("components.pcMeasurementBookingsOpen", "Measurement bookings open") : t("components.pcCatalogUpdate", "Catalog update")}

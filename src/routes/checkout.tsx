@@ -22,7 +22,7 @@ import { useI18n } from "@/lib/i18n";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { areAllItemsOrderable, PUBLIC_PRICES_HIDDEN } from "@/lib/store-hold";
+import { areAllItemsOrderable } from "@/lib/store-hold";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -313,7 +313,7 @@ function Checkout() {
                     {DELIVERY_AREAS.filter((a) => a.value !== "pickup-maadi" || pickupEligible).map((a) => (
                       <SelectItem key={a.value} value={a.value}>
                         {a.value === "pickup-maadi" ? t("checkout.pickupMaadi", "Pickup from Maadi (Free)") : a.label}
-                        {!PUBLIC_PRICES_HIDDEN && a.value !== "other" && a.value !== "pickup-maadi" && (
+                        {!!areAllItemsOrderable(items) && a.value !== "other" && a.value !== "pickup-maadi" && (
                           <span className="text-muted-foreground"> — EGP {a.fees[sizeType].toLocaleString()}</span>
                         )}
                       </SelectItem>
@@ -339,7 +339,7 @@ function Checkout() {
             <div className="space-y-1"><Label htmlFor="notes">{t("checkout.deliveryNotesOptional", "Delivery notes (optional)")}</Label><Textarea id="notes" name="notes" maxLength={500} rows={2} defaultValue={details?.notes ?? ""} /></div>
 
             <div className="rounded-xl bg-muted/50 border border-border p-4 text-sm text-muted-foreground">
-              {PUBLIC_PRICES_HIDDEN
+              {!areAllItemsOrderable(items)
                 ? t("checkout.paymentShownNextStep", "Continue to the next step to see the required InstaPay amount and payment details.")
                 : t("checkout.nextStepNote", "Next step: pay {upfront} upfront via {instapay} — this is {percent}% of the furniture total after discounts. Pay {remaining} on delivery: {remainingPercent}% furniture balance ({remainingProduct}) + delivery {delivery}.")
                   .replace("{upfront}", `EGP ${upfront.toLocaleString()}`)
@@ -352,7 +352,7 @@ function Checkout() {
             </div>
 
             <Button type="submit" size="lg" className="w-full" disabled={!deliveryArea}>
-              {PUBLIC_PRICES_HIDDEN
+              {!areAllItemsOrderable(items)
                 ? t("checkout.continueToPaymentShort", "Continue to payment")
                 : t("checkout.continueToPayment", "Continue to payment — Pay {percent}% now ({amount})")
                   .replace("{percent}", String(UPFRONT_PERCENT))
@@ -496,11 +496,11 @@ function Checkout() {
               {items.map((it, i) => (
                 <div key={i} className="flex justify-between gap-3 text-sm">
                   <span>{it.name} × {it.quantity}</span>
-                  {!PUBLIC_PRICES_HIDDEN && <span>EGP {(it.unitPrice * it.quantity).toLocaleString()}</span>}
+                  {!!areAllItemsOrderable(items) && <span>EGP {(it.unitPrice * it.quantity).toLocaleString()}</span>}
                 </div>
               ))}
             </div>
-            {!PUBLIC_PRICES_HIDDEN && (
+            {!!areAllItemsOrderable(items) && (
               <div className="border-t border-border pt-3 space-y-1 text-sm">
                 <div className="flex justify-between"><span>{t("common.subtotal", "Subtotal")}</span><span>EGP {subtotal.toLocaleString()}</span></div>
                 {promo && (
@@ -517,7 +517,7 @@ function Checkout() {
               </div>
             )}
 
-            {!PUBLIC_PRICES_HIDDEN && (
+            {!!areAllItemsOrderable(items) && (
             <div className="border-t border-border pt-3">
               {promo ? (
                 <div className="flex items-center justify-between text-xs">

@@ -22,7 +22,7 @@ import heroImg from "@/assets/hero-nursery.jpg";
 import { useSiteContent } from "@/lib/site-content";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
-import { isOrderingAllowed, PUBLIC_PRICES_HIDDEN } from "@/lib/store-hold";
+import { isOrderingAllowed, isPriceHidden } from "@/lib/store-hold";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -241,6 +241,7 @@ function Index() {
             const hasVariants = !!p.has_variants || asOptions(p.sizes).length > 1 || asOptions(p.finishes).length > 1;
             const orderingAvailable = isOrderingAllowed(p.slug);
             const isSafetyGate = p.slug === "safetygate";
+            const pricesHidden = isPriceHidden(p.slug);
             const salePrice = getActiveSalePrice(p);
             const displayPrice = salePrice ?? p.starting_price;
             const isOnSale = salePrice !== null;
@@ -260,7 +261,7 @@ function Index() {
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
-                  {!PUBLIC_PRICES_HIDDEN && getActiveSalePrice(p) !== null && (
+                  {!pricesHidden && getActiveSalePrice(p) !== null && (
                     <span className="absolute top-3 start-3 rounded-full bg-destructive text-destructive-foreground text-[10px] uppercase tracking-[0.18em] px-3 py-1 shadow-card">
                       {t("shop.saleSave33", "Sale — Save 33%")}
                     </span>
@@ -295,7 +296,7 @@ function Index() {
                 <div className="p-5">
                   <h3 className="font-serif text-lg leading-tight">{p.name}</h3>
                   <div className="flex items-center gap-2 mt-1.5">
-                    {PUBLIC_PRICES_HIDDEN ? (
+                    {pricesHidden ? (
                       <p className="text-sm text-primary font-medium">{t("components.pcPriceHidden", "Price hidden")}</p>
                     ) : (
                       <>

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/cart")({
 });
 
 function Cart() {
-  const { items, remove, setQuantity } = useCart();
+  const { items, remove, setQuantity, subtotal } = useCart();
   const { t } = useI18n();
   const allItemsOrderable = areAllItemsOrderable(items);
 
@@ -45,6 +45,7 @@ function Cart() {
                     <img src={it.image} alt={it.name} className="h-24 w-24 rounded-xl object-cover" />
                     <div className="flex-1 min-w-0">
                       <p className="font-serif text-lg">{it.name}</p>
+                      {orderable && <p className="text-sm text-primary">EGP {(it.unitPrice * it.quantity).toLocaleString()}</p>}
                       {!orderable && (
                         <p className="mt-1 text-xs font-medium text-destructive">{t("checkout.orderingPaused", "Price update in progress")}</p>
                       )}
@@ -65,7 +66,9 @@ function Cart() {
             </div>
             <aside className="bg-muted/40 border border-border rounded-2xl p-6 h-fit space-y-4">
               <h2 className="font-serif text-xl">{t("checkout.orderSummary", "Order summary")}</h2>
-              <p className="text-sm text-muted-foreground">{t("checkout.pricesHiddenNotice", "Prices are hidden while we update our catalog. The payment amount for available items is shown at checkout.")}</p>
+              {allItemsOrderable && (
+                <div className="flex justify-between font-medium"><span>{t("checkout.subtotal", "Subtotal")}</span><span>EGP {subtotal.toLocaleString()}</span></div>
+              )}
               <p className="text-xs text-muted-foreground">{t("checkout.deliveryNote", "Delivery fee calculated at checkout based on your area.")}</p>
               {allItemsOrderable ? (
                 <Button asChild size="lg" className="w-full"><Link to="/checkout">{t("checkout.proceedToCheckout", "Proceed to Checkout")}</Link></Button>
