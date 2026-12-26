@@ -2,8 +2,14 @@
 export const components = {
   en: {
     // AnnouncementBar
-    annBadge: "Collection open",
-    annText: "Explore our collection with updated prices. Order online or book a safety-gate measurement.",
+    annBadge: "Sale & Bundle",
+    annText: "Shop the Teepee Tent and Tent + Swing Bundle",
+    annTent: "Teepee Tent",
+    annBundle: "Tent + Swing Bundle",
+    annCurrency: "EGP",
+    annWas: "was",
+    annPause: "Pause sale banner",
+    annPlay: "Play sale banner",
     // BrandLoader
     loaderTagline: "Handcrafted with love",
     // CustomBuildForm
@@ -165,8 +171,14 @@ export const components = {
     rvVerifiedBuyer: "Verified buyer",
   } as Record<string, string>,
   ar: {
-    annBadge: "المجموعة متاحة",
-    annText: "تصفّح مجموعتنا بأسعارها المحدّثة. اطلب عبر الموقع أو احجز معاينة بوابة الأمان.",
+    annBadge: "عرض وباقة",
+    annText: "تسوّق الخيمة وباقة الخيمة مع الأرجوحة",
+    annTent: "الخيمة",
+    annBundle: "باقة الخيمة مع الأرجوحة",
+    annCurrency: "جنيه",
+    annWas: "بدلًا من",
+    annPause: "إيقاف حركة شريط العروض",
+    annPlay: "تشغيل حركة شريط العروض",
     loaderTagline: "صناعة يدوية بحب",
     cbfChooseImageFile: "من فضلك اختاري ملف صورة",
     cbfImageUnder5mb: "يجب ألا يتجاوز حجم الصورة 5 ميجابايت",
