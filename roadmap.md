@@ -1,5 +1,8 @@
 # Current tasks
 
+- [x] Apply the approved product and variant price increases once, preserving exemptions and existing orders.
+- [x] Verify all new prices and unchanged costs, then check customer price visibility in English and Arabic.
+
 - [x] Review current Google visibility and fresh search scan results.
 - [x] Correct confirmed sitemap and page metadata issues without changing the ordering hold.
 - [x] Research realistic English and Arabic search targets for Egypt.
