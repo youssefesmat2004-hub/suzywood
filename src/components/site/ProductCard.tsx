@@ -7,6 +7,7 @@ import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import type { ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
+import { getSaleSavings } from "@/lib/product-offers";
 import { isOrderingAllowed, isPriceHidden } from "@/lib/store-hold";
 
 export function ProductCard({ product, badge, footer }: { product: Product; badge?: React.ReactNode; footer?: ReactNode }) {
@@ -31,7 +32,8 @@ export function ProductCard({ product, badge, footer }: { product: Product; badg
   const salePrice = getActiveSalePrice(product);
   const displayPrice = salePrice ?? product.starting_price;
   const isOnSale = salePrice !== null;
-  const showSaleBadge = !pricesHidden && isOnSale;
+  const saleSavings = getSaleSavings(product.starting_price, salePrice);
+  const showSaleBadge = !pricesHidden && saleSavings > 0;
 
   const quickAdd = (e: React.MouseEvent) => {
     if (!orderingAvailable) {
@@ -81,7 +83,7 @@ export function ProductCard({ product, badge, footer }: { product: Product; badg
         />
         {showSaleBadge && (
           <span className="absolute top-3 left-3 rounded-full bg-destructive text-destructive-foreground text-[10px] uppercase tracking-[0.18em] px-3 py-1 shadow-card">
-            {t("components.pcSaleBadge", "Sale — Save 33%")}
+            {t("components.pcSaleBadge", "Sale — Save EGP {amount}").replace("{amount}", saleSavings.toLocaleString())}
           </span>
         )}
         {badge && (

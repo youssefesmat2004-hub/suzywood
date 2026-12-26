@@ -25,6 +25,7 @@ import { submitMeasurementBooking } from "@/lib/public-submissions.functions";
 import { sendBookingReceivedEmail } from "@/lib/measurement-booking-emails.functions";
 import { notifyOwnerNewMeasurementBooking } from "@/lib/owner-notifications.functions";
 import { isOrderingAllowed, isPriceHidden, PUBLIC_PRICES_HIDDEN } from "@/lib/store-hold";
+import { getInitialVariantId, getSaleSavings } from "@/lib/product-offers";
 import bundleShareImage from "@/assets/search/tent-swing-share.jpg.asset.json";
 
 type Variant = {
@@ -260,7 +261,7 @@ function ProductPage() {
   const [size, setSize] = useState(sizes[0]?.value ?? "");
   const [finish, setFinish] = useState(finishes[0]?.value ?? "");
   const [engraving, setEngraving] = useState("");
-  const [variantId, setVariantId] = useState<string>(variants[0]?.id ?? "");
+  const [variantId, setVariantId] = useState<string>(() => getInitialVariantId(variants));
   const [customMode, setCustomMode] = useState(false);
   const [customWidth, setCustomWidth] = useState<string>("");
   const [customLength, setCustomLength] = useState<string>("");
@@ -329,6 +330,10 @@ function ProductPage() {
     : (selectedVariant
         ? (variantSalePrice ?? selectedVariant.price)
         : (productSalePrice ?? product.starting_price));
+  const saleSavings = customMode ? 0 : getSaleSavings(
+    selectedVariant?.price ?? product.starting_price,
+    selectedVariant ? variantSalePrice : productSalePrice,
+  );
   const unitPrice = basePrice
     + (engravingApplied ? engravingSurcharge : 0)
     + (ottomanApplied ? ottomanPrice : 0)
@@ -441,9 +446,9 @@ function ProductPage() {
                 <span className={`px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.22em] ${stockBadge.className}`}>
                   {stockBadge.label}
                 </span>
-                {!pricesHidden && productSalePrice !== null && (
+                {!pricesHidden && saleSavings > 0 && (
                   <span className="px-3 py-1 rounded-full bg-destructive text-destructive-foreground text-[11px] uppercase tracking-[0.22em]">
-                    {t("shop.saleSave33", "Sale — Save 33%")}
+                    {t("shop.saleSavings", "Sale — Save EGP {amount}").replace("{amount}", saleSavings.toLocaleString())}
                   </span>
                 )}
               </div>

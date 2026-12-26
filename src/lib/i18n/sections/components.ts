@@ -92,7 +92,7 @@ export const components = {
     nlJoin: "Join",
     // ProductCard
     pcAddedToCart: "Added to cart",
-    pcSaleBadge: "Sale — Save 33%",
+    pcSaleBadge: "Sale — Save EGP {amount}",
     pcCustomMeasurement: "Custom Measurement Required",
     pcSoldOut: "Sold out",
     pcBookMeasurement: "Book measurement",
@@ -251,7 +251,7 @@ export const components = {
     nlGet10Off: "احصلي على خصم 10%",
     nlJoin: "اشتراك",
     pcAddedToCart: "تمت الإضافة إلى السلة",
-    pcSaleBadge: "خصم — وفري 33%",
+    pcSaleBadge: "خصم — وفري {amount} جنيه",
     pcCustomMeasurement: "يتطلب قياس مخصص",
     pcSoldOut: "نفدت الكمية",
     pcBookMeasurement: "احجزي موعد القياس",

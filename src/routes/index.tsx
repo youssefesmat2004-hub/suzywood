@@ -22,6 +22,7 @@ import heroImg from "@/assets/hero-nursery.jpg";
 import { useSiteContent } from "@/lib/site-content";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
+import { getSaleSavings } from "@/lib/product-offers";
 import { isOrderingAllowed, isPriceHidden } from "@/lib/store-hold";
 
 export const Route = createFileRoute("/")({
@@ -261,9 +262,9 @@ function Index() {
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
-                  {!pricesHidden && getActiveSalePrice(p) !== null && (
+                  {!pricesHidden && getSaleSavings(p.starting_price, salePrice) > 0 && (
                     <span className="absolute top-3 start-3 rounded-full bg-destructive text-destructive-foreground text-[10px] uppercase tracking-[0.18em] px-3 py-1 shadow-card">
-                      {t("shop.saleSave33", "Sale — Save 33%")}
+                      {t("shop.saleSavings", "Sale — Save EGP {amount}").replace("{amount}", getSaleSavings(p.starting_price, salePrice).toLocaleString())}
                     </span>
                   )}
                   <button
