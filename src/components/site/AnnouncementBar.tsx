@@ -11,9 +11,9 @@ export function AnnouncementBar() {
           className="inline-flex flex-wrap justify-center items-center gap-2 hover:underline underline-offset-2 font-medium"
         >
           <span className="inline-flex items-center rounded-full bg-primary text-primary-foreground px-2 py-0.5 text-[10px] uppercase tracking-wider">
-            {t("components.annBadge", "Price update")}
+            {t("components.annBadge", "Collection open")}
           </span>
-          {t("components.annText", "We’re updating our prices. Tents, the Tent + Swing Bundle, swings and rocking chairs remain available. Measurement bookings are open.")}
+          {t("components.annText", "Explore our collection with updated prices. Order online or book a safety-gate measurement.")}
         </Link>
       </div>
       <div className="pointer-events-none absolute inset-0 animate-shimmer opacity-60" />

@@ -347,7 +347,6 @@ async function runCheck(request: Request) {
     const failedOrders: string[] = [];
     const allProducts = ((prods.data as any[]) ?? []);
     const productList = allProducts.filter((p) => isOrderingAllowed(p.slug));
-    const pausedProduct = allProducts.find((p) => !isOrderingAllowed(p.slug));
 
     for (const p of productList) {
       const c = catMap.get(p.category_id);
@@ -431,12 +430,11 @@ async function runCheck(request: Request) {
       else orderIds.push(row.id);
     }
 
-    let pausedBlockOk = !pausedProduct;
-    let pausedBlockDetail = pausedProduct ? "" : "No paused product found to test";
-    if (pausedProduct) {
-      const { error } = await supabaseAdmin.rpc("create_order_with_items", {
+    // An unknown product must still be rejected after the collection reopens.
+    {
+      const { data: unexpectedOrders, error } = await supabaseAdmin.rpc("create_order_with_items", {
         _details: {
-          name: `${MARKER} paused-product test`,
+          name: `${MARKER} unavailable-product test`,
           email: "healthcheck@suzywoodofficial.com",
           phone: "01000000000",
           address: MARKER,
@@ -445,8 +443,8 @@ async function runCheck(request: Request) {
           notes: `${MARKER} must be rejected`,
         },
         _items: [{
-          product_id: pausedProduct.id,
-          product_name: pausedProduct.name,
+          product_id: crypto.randomUUID(),
+          product_name: "Unavailable test product",
           size: "",
           finish: "",
           engraving: "",
@@ -460,10 +458,11 @@ async function runCheck(request: Request) {
         _delivery_area: "Maadi",
         _order_size_type: "big",
       } as never);
-      pausedBlockOk = !!error?.message?.includes("temporarily paused");
-      pausedBlockDetail = pausedBlockOk ? `${pausedProduct.name} rejected` : (error?.message ?? "Paused product was accepted");
+      // Retain cleanup even if a regression unexpectedly accepts the test.
+      for (const row of ((unexpectedOrders as Array<{ id: string }> | null) ?? [])) orderIds.push(row.id);
+      const rejected = !!error?.message?.includes("Product not available");
+      add("Real orders", "Unavailable products are rejected", rejected, rejected ? "Unknown product rejected" : (error?.message ?? "Unavailable product was accepted"));
     }
-    add("Real orders", "Paused products are rejected", pausedBlockOk, pausedBlockDetail);
 
     add(
       "Real orders",

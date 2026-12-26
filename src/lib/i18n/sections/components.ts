@@ -2,8 +2,8 @@
 export const components = {
   en: {
     // AnnouncementBar
-    annBadge: "Price update",
-    annText: "We’re updating our prices. Tents, the Tent + Swing Bundle, swings and rocking chairs remain available. Measurement bookings are open.",
+    annBadge: "Collection open",
+    annText: "Explore our collection with updated prices. Order online or book a safety-gate measurement.",
     // BrandLoader
     loaderTagline: "Handcrafted with love",
     // CustomBuildForm
@@ -165,8 +165,8 @@ export const components = {
     rvVerifiedBuyer: "Verified buyer",
   } as Record<string, string>,
   ar: {
-    annBadge: "تحديث الأسعار",
-    annText: "نحدّث أسعارنا حاليًا. الخيمة وباقة الخيمة مع الأرجوحة والأرجوحة المنفردة والكرسي الهزاز متاحة للطلب، وحجز المعاينة متاح أيضًا.",
+    annBadge: "المجموعة متاحة",
+    annText: "تصفّح مجموعتنا بأسعارها المحدّثة. اطلب عبر الموقع أو احجز معاينة بوابة الأمان.",
     loaderTagline: "صناعة يدوية بحب",
     cbfChooseImageFile: "من فضلك اختاري ملف صورة",
     cbfImageUnder5mb: "يجب ألا يتجاوز حجم الصورة 5 ميجابايت",

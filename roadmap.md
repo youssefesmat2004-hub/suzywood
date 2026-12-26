@@ -1,5 +1,9 @@
 # Current tasks
 
+- [x] Reopen product ordering and visible prices while preserving stock rules and safety-gate bookings.
+- [x] Restore custom requests and update English/Arabic customer messaging and AI guidance.
+- [x] Update five-day checks, test reopened orders, and verify unchanged prices and costs.
+
 - [x] Apply the approved product and variant price increases once, preserving exemptions and existing orders.
 - [x] Verify all new prices and unchanged costs, then check customer price visibility in English and Arabic.
 

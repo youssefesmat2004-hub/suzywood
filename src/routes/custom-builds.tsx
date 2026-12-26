@@ -1,15 +1,15 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
-import { Button } from "@/components/ui/button";
+import { CustomBuildForm } from "@/components/site/CustomBuildForm";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/custom-builds")({
   head: () => ({
     meta: [
       { title: "Custom Builds — Suzy Wood" },
-      { name: "description", content: "Custom-build requests are temporarily paused while Suzy Wood updates prices. Browse the currently available pieces. طلبات التصنيع الخاص متوقفة مؤقتًا لتحديث الأسعار." },
+      { name: "description", content: "Request custom wooden nursery and toddler furniture from Suzy Wood in Cairo. اطلب أثاث غرف أطفال خشبي بمقاسات وتصميم يناسب غرفتك في القاهرة." },
       { property: "og:title", content: "Custom Builds — Suzy Wood" },
-      { property: "og:description", content: "Custom-build requests are temporarily paused during our price update. Browse currently available Suzy Wood pieces." },
+      { property: "og:description", content: "Bespoke wooden furniture for nurseries, toddler rooms, and playrooms. أثاث خشبي مخصص لغرف الأطفال." },
       { property: "og:url", content: "https://suzywoodofficial.com/custom-builds" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -45,12 +45,8 @@ function CustomBuilds() {
               ))}
             </ul>
           </div>
-          <div className="bg-card border border-border rounded-3xl p-8 lg:p-10 shadow-card text-center self-start">
-            <h2 className="font-serif text-3xl">{t("shop.customBuildsPausedTitle", "Custom-build requests are temporarily paused")}</h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              {t("shop.customBuildsPausedBody", "We’re updating our prices. You can still order the teepee tent, Tent + Swing Bundle, swing, or rocking chair, and measurement bookings remain open.")}
-            </p>
-            <Button asChild className="mt-6"><Link to="/shop">{t("checkout.browseCollection", "Browse the Collection")}</Link></Button>
+          <div className="bg-card border border-border rounded-3xl p-8 lg:p-10 shadow-card">
+            <CustomBuildForm />
           </div>
         </div>
       </section>

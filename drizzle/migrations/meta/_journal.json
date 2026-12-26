@@ -8,6 +8,13 @@
       "when": 1795264560513,
       "tag": "0000_temporary_storefront_ordering_hold",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798315387029,
+      "tag": "0001_reopen_product_ordering",
+      "breakpoints": true
     }
   ]
 }

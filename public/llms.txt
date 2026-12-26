@@ -4,13 +4,18 @@
 
 We design and build cribs, beds, dressers, wardrobes, and changing tables for babies and toddlers. Every piece is made to order in our Cairo workshop and delivered across Egypt.
 
+The collection is open for online orders with updated prices shown on product pages. Availability depends on the current product and selected size/color stock. Safety gates require a measurement booking and a quotation rather than a regular cart order. Custom-build requests are open.
+
+المجموعة متاحة للطلب عبر الموقع، وتظهر الأسعار المحدّثة في صفحات المنتجات. يعتمد التوفر على المخزون الحالي للمنتج والمقاس واللون المختار. بوابات الأمان تتطلب حجز معاينة وعرض سعر بدلًا من الطلب العادي في السلة. طلبات التصنيع الخاص متاحة.
+
 ## Pages
 
 - [Home](/): Brand overview, featured pieces, and how we work.
 - [Shop the Collection](/shop): Browse all handcrafted nursery and toddler furniture.
 - [Our Craft](/our-craft): How we design and build pieces in our Cairo workshop.
 - [Custom Builds](/custom-builds): Commission a one-of-a-kind piece tailored to your space.
-- [Book a Measurement](/book): Schedule an at-home measurement visit.
+- [Book a Consultation](/book): Book a guidance session with our team. احجز جلسة استشارة.
+- [Safety Gate Measurements](/shop/safetygate): Book a measurement visit for a custom safety-gate quotation. احجز معاينة بوابة الأمان للحصول على عرض سعر.
 - [Track Your Order](/track-order): Check the status of an existing order.
 - [Contact](/contact): Get in touch about a project or order.
 - [FAQ](/faq): Answers about ordering, delivery, custom builds, care, and returns.
