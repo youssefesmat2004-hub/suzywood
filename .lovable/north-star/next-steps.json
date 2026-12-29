@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "run_id": "01a2c282-4aeb-79a1-8cf5-c40a6ce92578",
+  "refreshed_at": "2026-12-29T15:56:36.010398116Z",
+  "nudged_at": "2026-12-29T15:34:28.473Z",
+  "title": "Next steps to get nursery furniture to Cairo families",
+  "period": "December 22 to December 29, 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 136
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "sticky-add-to-cart-on-phones",
+      "lane": "drop-off",
+      "title": "Keep Add to Cart in view on product pages on phones",
+      "status": "open",
+      "why": "Since the December 26 update, 1 of 41 visits that opened a product reached the cart, and none placed an order.",
+      "problem": "Most visitors look at a product but never add it to the cart",
+      "cause": "The likely cause is that on phones Add to Cart sits below the photo, description and every option, so many never reach it.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Orders set to Delivered each month",
+        "window_days": 30
+      },
+      "cta": "Keep Add to Cart in view",
+      "change": "Pin the price and Add to Cart to the bottom of phone screens, so families can order from anywhere.",
+      "message": "On phones, keep the price and the Add to Cart button in a bar fixed to the bottom of every product page. Since the December 26 update, only 1 of 41 visits that opened a product reached the cart. This is step sticky-add-to-cart-on-phones in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened a product",
+      "context": "Visits Dec 22 to Dec 29, 2026 (136 visits, 1 more left out as automated): 69 visits opened a product page, 4 opened the cart, 4 opened checkout, 0 reached the thank-you page. After the publish of 2026-12-26 20:48 UTC, when ordering reopened: 73 visits, 41 opened a product, 1 opened the cart, 0 checkout. The Add to Cart button was clicked in about 3 visits over the week, all on screens about 400 px wide. Most product views are the teepee tent (15 visits) and the tent and swing bundle (16). Adding to the cart only shows a short notice with a View cart link. Keep the sold-out and safety gate behaviour as it is; safety gates use measurement bookings, not the cart."
+    },
+    {
+      "id": "deep-security-scan",
+      "lane": "launch",
+      "title": "Run a deep security check of the shop",
+      "status": "open",
+      "problem": "The shop hasn't had a deep security check yet",
+      "cause": "Families sign in and leave their address and phone when they order. A deep check looks for any way one visitor could see or change another's details.",
+      "kind": "change",
+      "source": "security-scan",
+      "cta": "Run a deep security check",
+      "change": "Run a deep security check of the shop and admin pages, then fix what it finds before more orders.",
+      "message": "Run a deep security check of my shop, since none has run yet and families leave their details when they order. This is step deep-security-scan in .lovable/north-star/next-steps.json.",
+      "context": "No deep security scan has ever run. The app signs people in (account, wishlist, admin) and saves orders with contact and delivery details, payment screenshots and reviews. Use the security scan to do the work."
+    },
+    {
+      "id": "arabic-crib-search-pages",
+      "lane": "reach",
+      "title": "Help Arabic Google searches find your cribs",
+      "status": "open",
+      "why": "18 of 136 visits this week came from Google, and cribs are open to order again.",
+      "problem": "Families searching for cribs in Arabic on Google rarely find the shop",
+      "cause": "Crib pages show English titles and text first, so Arabic searches for a baby crib don't match them.",
+      "kind": "change",
+      "source": "growth",
+      "cta": "Make cribs easy to find",
+      "change": "Give each crib page an Arabic title, description and text, so Arabic searchers land on it.",
+      "message": "Make my crib pages easy to find for families searching in Arabic on Google, now that crib ordering is open again. 18 of 136 visits this week came from Google. This is step arabic-crib-search-pages in .lovable/north-star/next-steps.json.",
+      "context": "ordering reopened on 2026-12-26. It also notes Arabic shares the English addresses and shows English first when a page loads. Sources this week: direct 68, Instagram 40, Google 18, Facebook 5, Bing 2 of 136 visits. Use the seo skill."
+    },
+    {
+      "id": "tent-and-swing-video-for-instagram",
+      "lane": "reach",
+      "title": "Make a short video of the tent and swing for Instagram",
+      "status": "open",
+      "why": "40 of 136 visits this week came from Instagram, and the tent and bundle pages are the most opened products.",
+      "problem": "Families from Instagram see only still photos of the furniture",
+      "cause": "The shop has no video, so visitors can't see a swing move or how big the tent is in a real room.",
+      "kind": "feature",
+      "source": "video",
+      "cta": "Make a product video",
+      "change": "Make a 20-second video of the tent and swing in a nursery, for Instagram and the home page.",
+      "message": "Make a short video of the teepee tent and swing in a nursery that I can post on Instagram and show on the home page. 40 of 136 visits this week came from Instagram. This is step tent-and-swing-video-for-instagram in .lovable/north-star/next-steps.json.",
+      "context": "Instagram sent 40 of 136 visits Dec 22 to Dec 29, 2026. Product page visits: tent and swing bundle 16, teepee tent 15. The owner confirmed the tent is 100 × 100 × 160 cm. The site has no video today. Use the video-router skill; a video spends credits."
+    }
+  ]
+}
